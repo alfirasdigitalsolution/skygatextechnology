@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us & Request a Quotation | Al Firas Digital Solution (F.D.S.)</title>
+  <meta name="description" content="Contact Al Firas Digital Solution (F.D.S.) for a free consultation or project quotation across international markets." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/rtl.css" />
+</head>
+<body>
+
+  <header class="page-banner">
+    <div class="container">
+      <div class="section-eyebrow">Start a Conversation</div>
+      <h1 class="section-title">Contact <span class="gold-text">Al Firas Digital Solution</span></h1>
+      <p class="section-subtitle" style="margin:0 auto;">
+        Request a free consultation, project quotation, or technical assessment for your international organization.
+      </p>
+    </div>
+  </header>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="grid-2" style="align-items:start;">
+        <!-- LEFT COLUMN: CONTACT FORM -->
+        <div class="card">
+          <h2 style="font-size:1.6rem;margin-bottom:8px;">Project Inquiry Form</h2>
+          <p style="color:var(--text-muted);font-size:0.92rem;margin-bottom:24px;">
+            Complete the details below and our team will respond with tailored recommendations.
+          </p>
+
+          <form id="fdsContactForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName" class="form-label">Full Name *</label>
+                <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Enter your full name" required />
+                <span class="form-error" id="fullNameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="companyName" class="form-label">Company Name (Optional)</label>
+                <input type="text" id="companyName" name="companyName" class="form-control" placeholder="Your company or organization" />
+                <span class="form-error" id="companyNameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address *</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="name@company.com" required />
+                <span class="form-error" id="emailError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="phone" class="form-label">Phone / WhatsApp Number *</label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="Enter your international phone number" required />
+                <span class="form-error" id="phoneError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="country" class="form-label">Country *</label>
+                <select id="country" name="country" class="form-control" required>
+                  <option value="">Select Country</option>
+                  <option value="Saudi Arabia">Saudi Arabia</option>
+                  <option value="Qatar">Qatar</option>
+                  <option value="Kuwait">Kuwait</option>
+                  <option value="Bahrain">Bahrain</option>
+                  <option value="Oman">Oman</option>
+                  <option value="Jordan">Jordan</option>
+                  <option value="International / Other">International / Other</option>
+                </select>
+                <span class="form-error" id="countryError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="serviceRequired" class="form-label">Service Required *</label>
+                <select id="serviceRequired" name="serviceRequired" class="form-control" required>
+                  <option value="">Select a Service</option>
+                  <option value="Corporate Website Design">Corporate Website Design</option>
+                  <option value="E-commerce Website Development">E-commerce Website Development</option>
+                  <option value="Custom Website Development">Custom Website Development</option>
+                  <option value="Web Applications and Online Platforms">Web Applications and Online Platforms</option>
+                  <option value="Android Mobile Application Development">Android Mobile Application Development</option>
+                  <option value="iOS Mobile Application Development">iOS Mobile Application Development</option>
+                  <option value="Desktop Application Development">Desktop Application Development</option>
+                  <option value="Custom Software Development">Custom Software Development</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Digital Advertising">Digital Advertising</option>
+                  <option value="Social Media Management">Social Media Management</option>
+                  <option value="Social Media Marketing">Social Media Marketing</option>
+                  <option value="Search Engine Optimization (SEO)">Search Engine Optimization (SEO)</option>
+                  <option value="Graphic Design">Graphic Design</option>
+                  <option value="Digital Branding">Digital Branding</option>
+                  <option value="Content Creation and Digital Publishing">Content Creation and Digital Publishing</option>
+                  <option value="Website Maintenance and Technical Support">Website Maintenance and Technical Support</option>
+                  <option value="Digital Transformation Consulting">Digital Transformation Consulting</option>
+                </select>
+                <span class="form-error" id="serviceRequiredError"></span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="budget" class="form-label">Estimated Project Budget (Optional)</label>
+                <select id="budget" name="budget" class="form-control">
+                  <option value="">Prefer to discuss during consultation</option>
+                  <option value="Under $2,000">Under $2,000</option>
+                  <option value="$2,000 – $5,000">$2,000 – $5,000</option>
+                  <option value="$5,000 – $15,000">$5,000 – $15,000</option>
+                  <option value="$15,000+">$15,000+</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="description" class="form-label">Project Description *</label>
+                <textarea id="description" name="description" rows="5" class="form-control" placeholder="Describe your goals, required features, target audience, or timeline..." required></textarea>
+                <span class="form-error" id="descriptionError"></span>
+              </div>
+
+              <div class="form-group full-width">
+                <button type="submit" id="submitInquiryBtn" class="btn btn-gold" style="width:100%;">
+                  <i class="fa-solid fa-paper-plane"></i> Submit Inquiry
+                </button>
+              </div>
+            </div>
+
+            <div id="formStatusBox" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- RIGHT COLUMN: DIRECT CHANNELS & REGIONAL COVERAGE -->
+        <div style="display:flex;flex-direction:column;gap:24px;">
+          <div class="card">
+            <h3 class="card-title" style="color:var(--gold-primary);">Direct Corporate Channels</h3>
+            <ul class="card-benefits" style="border-top:none;padding-top:0;margin-bottom:20px;">
+              <li><i class="fa-solid fa-envelope"></i><span><strong>Email:</strong> <span id="cfgEmail"></span></span></li>
+              <li><i class="fa-solid fa-phone"></i><span><strong>Telephone:</strong> <span id="cfgPhone"></span></span></li>
+            </ul>
+            <a href="#" id="contactWhatsAppDirect" target="_blank" rel="noopener" class="btn btn-outline-gold" style="width:100%;">
+              <i class="fa-brands fa-whatsapp"></i> Instant WhatsApp Consultation
+            </a>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="color:var(--gold-primary);">International Service Coverage</h3>
+            <ul class="card-benefits" style="border-top:none;padding-top:0;margin-bottom:0;">
+              <li><i class="fa-solid fa-earth-americas"></i><span><strong>International Clients:</strong> Remote discovery, agile sprint delivery, and cross-border support.</span></li>
+            </ul>
+          </div>
+
+          <div id="officeMapContainer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import "../js/main.js";
+    import { initContactForm } from "../js/contact.js";
+    document.addEventListener("DOMContentLoaded", () => {
+      initContactForm();
+    });
+  </script>
+</body>
+</html>

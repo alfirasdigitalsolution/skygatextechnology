@@ -1,0 +1,56 @@
+/* ==========================================================================
+   AL FIRAS DIGITAL SOLUTION (F.D.S.) — ARABIC RTL SUPPORT
+   ========================================================================== */
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+  text-align: right;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .brand-font {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .nav-link::after {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .demo-badge {
+  right: auto;
+  left: 14px;
+}
+
+html[dir="rtl"] .modal-close {
+  right: auto;
+  left: 20px;
+}
+
+html[dir="rtl"] .whatsapp-float {
+  right: auto;
+  left: 28px;
+}
+
+html[dir="rtl"] .back-to-top {
+  right: auto;
+  left: 33px;
+}
+
+@media (max-width: 960px) {
+  html[dir="rtl"] .nav-menu {
+    transform: translateX(100%);
+  }
+  html[dir="rtl"] .nav-menu.open {
+    transform: translateX(0);
+  }
+}

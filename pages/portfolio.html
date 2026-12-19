@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio & Website Examples | Al Firas Digital Solution (F.D.S.)</title>
+  <meta name="description" content="Explore website examples and demonstration concepts across websites, e-commerce, mobile apps, custom software, branding, and digital marketing." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/rtl.css" />
+</head>
+<body>
+
+  <header class="page-banner">
+    <div class="container">
+      <div class="section-eyebrow">Architecture & Design Showcase</div>
+      <h1 class="section-title">Portfolio & <span class="gold-text">Website Examples</span></h1>
+      <p class="section-subtitle" style="margin:0 auto;">
+        Explore website examples and filter by discipline to see demonstration concepts across our services.
+      </p>
+    </div>
+  </header>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="filter-bar" id="portfolioFilters" role="tablist" aria-label="Portfolio Categories"></div>
+      <div class="grid-2" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-label="Project Details">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="projectModalClose" aria-label="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import "../js/main.js";
+    import { initPortfolio } from "../js/portfolio.js";
+    document.addEventListener("DOMContentLoaded", () => {
+      initPortfolio();
+    });
+  </script>
+</body>
+</html>

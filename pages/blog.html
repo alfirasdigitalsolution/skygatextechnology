@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insights & Articles | Al Firas Digital Solution (F.D.S.)</title>
+  <meta name="description" content="Read insights from Al Firas Digital Solution (F.D.S.) on web development, mobile apps, SEO, bilingual EN/AR design, and digital marketing." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../css/rtl.css" />
+</head>
+<body>
+
+  <header class="page-banner">
+    <div class="container">
+      <div class="section-eyebrow">Knowledge & Strategy</div>
+      <h1 class="section-title">Digital <span class="gold-text">Insights & Articles</span></h1>
+      <p class="section-subtitle" style="margin:0 auto;">
+        Actionable engineering, design, SEO, and growth guidance for international business leaders.
+      </p>
+    </div>
+  </header>
+
+  <section class="section section-dark">
+    <div class="container">
+      <!-- Search & Category Filter Controls -->
+      <div style="max-width:540px;margin:0 auto 28px;">
+        <input type="search" id="blogSearchInput" class="form-control" style="width:100%;" placeholder="Search articles by keyword, topic, or technology..." aria-label="Search articles" />
+      </div>
+      <div class="filter-bar" id="blogCategoryFilters"></div>
+
+      <!-- Articles Grid -->
+      <div class="grid-3" id="blogGrid"></div>
+    </div>
+  </section>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-label="Article Reader">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="articleModalClose" aria-label="Close Article">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="articleModalBody"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import "../js/main.js";
+
+    const ARTICLES = [
+      {
+        id: "fast-modular-web",
+        title: "Why Fast, Modular Websites Outperform Heavy Templates",
+        category: "Web Development",
+        date: "December 2026",
+        icon: "fa-bolt",
+        excerpt: "Page speed directly impacts search rankings and inquiry conversions. Learn how clean HTML5, CSS3, and modular ES6+ eliminate bloat.",
+        content: [
+          "Many corporate websites suffer from sluggish load times caused by oversized third-party page builders and unused scripts. Every additional second of delay increases visitor bounce rates, especially on mobile connections.",
+          "At Al Firas Digital Solution (F.D.S.), we prioritize clean semantic HTML5, modular CSS stylesheets, and focused ES6+ JavaScript. This keeps asset payloads lightweight, improves Core Web Vitals, and gives businesses full ownership of maintainable code."
+        ]
+      },
+      {
+        id: "bilingual-en-ar",
+        title: "Designing Seamless Bilingual EN/AR Websites",
+        category: "UI/UX & Branding",
+        date: "November 2026",
+        icon: "fa-language",
+        excerpt: "True bilingual execution goes beyond translating text—it requires directional RTL layout architecture and balanced Arabic typography.",
+        content: [
+          "Organizations serving Arabic and English audiences need more than a direct translation. Simply inserting translated text inside a left-to-right layout breaks visual alignment and weakens user trust.",
+          "Effective bilingual design pairs dedicated RTL stylesheet rules, mirrored navigation drawers, culturally resonant typography such as Cairo alongside modern Latin fonts, and persistent language preferences across every page."
+        ]
+      },
+      {
+        id: "seo-lead-conversion",
+        title: "Turning Website Visitors Into Qualified B2B & B2C Inquiries",
+        category: "Digital Marketing",
+        date: "October 2026",
+        icon: "fa-bullseye",
+        excerpt: "Traffic alone does not grow revenue. Discover how clear service routing, WhatsApp quick actions, and structured forms multiply conversions.",
+        content: [
+          "High-performing corporate websites guide visitors from curiosity to action with minimal friction. When a prospective client explores a specific capability—such as e-commerce development or SEO—their inquiry path should carry that context forward automatically.",
+          "Combining pre-selected service inquiry forms, instant WhatsApp communication channels, and clear regional service coverage gives decision-makers immediate confidence to start a conversation."
+        ]
+      },
+      {
+        id: "custom-software-roi",
+        title: "When Off-the-Shelf Tools Hold Your Operations Back",
+        category: "Custom Software",
+        date: "September 2026",
+        icon: "fa-gears",
+        excerpt: "Signs your growing enterprise is ready to replace fragmented spreadsheets with a tailored web or desktop software platform.",
+        content: [
+          "Growing companies in logistics, healthcare, retail, and construction often outgrow generic spreadsheets and disconnected tools. Manual double-entry wastes staff hours and introduces costly reporting errors.",
+          "Custom software tailored around your exact approval workflows, inventory rules, and role permissions centralizes data and scales cleanly as your branches and team expand."
+        ]
+      }
+    ];
+
+    const categories = ["All", ...new Set(ARTICLES.map((a) => a.category))];
+    let activeCat = "All";
+    let searchTerm = "";
+
+    const filterEl = document.getElementById("blogCategoryFilters");
+    const gridEl = document.getElementById("blogGrid");
+    const searchInput = document.getElementById("blogSearchInput");
+    const modal = document.getElementById("articleModal");
+    const modalBody = document.getElementById("articleModalBody");
+    const modalClose = document.getElementById("articleModalClose");
+
+    function renderFilters() {
+      filterEl.innerHTML = categories
+        .map(
+          (cat) => `
+          <button type="button" class="filter-btn ${cat === activeCat ? "active" : ""}" data-cat="${cat}">${cat}</button>
+        `
+        )
+        .join("");
+
+      filterEl.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.getAttribute("data-cat");
+          renderFilters();
+          renderArticles();
+        });
+      });
+    }
+
+    function renderArticles() {
+      const filtered = ARTICLES.filter((art) => {
+        const matchesCat = activeCat === "All" || art.category === activeCat;
+        const q = searchTerm.toLowerCase();
+        const matchesSearch =
+          !q ||
+          art.title.toLowerCase().includes(q) ||
+          art.excerpt.toLowerCase().includes(q) ||
+          art.category.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;"><p style="margin:0;">No articles matched your search criteria.</p></div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered
+        .map(
+          (art) => `
+          <article class="card portfolio-card">
+            <div class="portfolio-thumb" style="height:170px;">
+              <i class="fa-solid ${art.icon} gold-text" style="font-size:2.6rem;"></i>
+            </div>
+            <div class="portfolio-body">
+              <div class="portfolio-category">${art.category} • ${art.date}</div>
+              <h3 class="card-title">${art.title}</h3>
+              <p class="card-text">${art.excerpt}</p>
+              <button type="button" class="btn btn-outline-gold btn-sm read-article-btn" data-id="${art.id}" style="margin-top:auto;">
+                Read Full Article
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      gridEl.querySelectorAll(".read-article-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const art = ARTICLES.find((a) => a.id === btn.getAttribute("data-id"));
+          if (!art) return;
+          modalBody.innerHTML = `
+            <div class="portfolio-category">${art.category} • ${art.date}</div>
+            <h2 style="font-size:1.7rem;margin:8px 0 18px;">${art.title}</h2>
+            ${art.content.map((p) => `<p style="margin-bottom:16px;color:var(--text-silver);">${p}</p>`).join("")}
+            <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--border-subtle);">
+              <a href="./contact.html" class="btn btn-gold btn-sm">Discuss This Topic With F.D.S.</a>
+            </div>
+          `;
+          modal.classList.add("open");
+        });
+      });
+    }
+
+    searchInput?.addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim();
+      renderArticles();
+    });
+
+    modalClose?.addEventListener("click", () => modal.classList.remove("open"));
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderFilters();
+      renderArticles();
+    });
+  </script>
+</body>
+</html>
