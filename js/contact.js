@@ -4,7 +4,7 @@
  */
 
 import { SITE_CONFIG } from "./config.js";
-import { getCurrentLang } from "./translations.js";
+import { getCurrentLang } from "./translations.js?v=20261224";
 
 export function initContactForm() {
   const form = document.getElementById("sgtContactForm");

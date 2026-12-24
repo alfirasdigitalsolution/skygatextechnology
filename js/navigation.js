@@ -4,7 +4,7 @@
  */
 
 import { SITE_CONFIG } from "./config.js";
-import { getCurrentLang, toggleLanguage } from "./translations.js";
+import { getCurrentLang, toggleLanguage } from "./translations.js?v=20261224";
 
 function getRootPrefix() {
   return window.location.pathname.includes("/pages/") ? "../" : "./";

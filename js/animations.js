@@ -1,4 +1,4 @@
-import { getCurrentLang } from "./translations.js";
+import { getCurrentLang } from "./translations.js?v=20261224";
 
 /**
  * Sky GateX Technology

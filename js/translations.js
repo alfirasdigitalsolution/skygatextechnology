@@ -220,6 +220,29 @@ export const TEXT_TRANSLATIONS = {
 export const PAGE_TITLES_AR = {};
 export const PAGE_DESCRIPTIONS_AR = {};
 
+let originalPageTitle = "";
+let originalMetaDescription = "";
+let translationObserver = null;
+
+function getTranslation(text, lang) {
+  if (lang !== "ar") return text;
+  return TEXT_TRANSLATIONS[text] || text;
+}
+
+function translateTextNode(node, lang) {
+  if (!node || !node.nodeValue) return;
+  node.nodeValue = getTranslation(node.nodeValue.trim(), lang) || node.nodeValue;
+}
+
+function translateTextContent(root, lang) {
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    translateTextNode(node, lang);
+  }
+}
+
 export function getCurrentLang() {
   const saved = localStorage.getItem(STORAGE_KEY);
   return saved === "ar" ? "ar" : "en";
