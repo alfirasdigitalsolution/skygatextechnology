@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AL FIRAS DIGITAL SOLUTION (F.D.S.) — ARABIC RTL SUPPORT
+   SKY GATEX TECHNOLOGY â€” ARABIC RTL SUPPORT
    ========================================================================== */
 
 html[dir="rtl"] body {
@@ -46,7 +46,38 @@ html[dir="rtl"] .back-to-top {
   left: 33px;
 }
 
-@media (max-width: 960px) {
+@media (min-width: 1121px) {
+  html[dir="rtl"] .hero-shape--orbit {
+    left: auto;
+    right: 2%;
+  }
+
+  html[dir="rtl"] .hero-shape--orb {
+    left: auto;
+    right: 44%;
+  }
+
+  html[dir="rtl"] .hero-shape--diamond {
+    left: auto;
+    right: 48%;
+  }
+
+  html[dir="rtl"] .hero-shape--spark {
+    left: auto;
+    right: 7%;
+  }
+
+  html[dir="rtl"] .hero-shape--dot {
+    left: auto;
+    right: 44%;
+  }
+
+  html[dir="rtl"] .hero-shape--satellite {
+    left: 72%;
+  }
+}
+
+@media (max-width: 1120px) {
   html[dir="rtl"] .nav-menu {
     transform: translateX(100%);
   }

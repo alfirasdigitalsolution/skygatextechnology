@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AL FIRAS DIGITAL SOLUTION (F.D.S.) — GLOBAL DESIGN SYSTEM
+   SKY GATEX TECHNOLOGY â€” GLOBAL DESIGN SYSTEM
    Theme: Deep Navy, Obsidian Black & Royal Metallic Gold
    ========================================================================== */
 
@@ -18,6 +18,9 @@
   --gold-dark: #8E6B13;
   --gold-gradient: linear-gradient(135deg, #F6E299 0%, #D4AF37 45%, #A67C1E 100%);
   --gold-gradient-hover: linear-gradient(135deg, #FFF0B8 0%, #E5C14B 50%, #B88B24 100%);
+  --blue-primary: #3B82F6;
+  --blue-bright: #60A5FA;
+  --purple-primary: #8B5CF6;
 
   /* Typography Colors */
   --text-white: #FFFFFF;
@@ -237,22 +240,29 @@ img, svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 12px;
 }
 
 .nav-logo img {
-  height: 50px;
+  height: 46px;
   width: auto;
 }
 
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 26px;
+  flex-wrap: nowrap;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.nav-menu > li {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .nav-link {
-  font-size: 0.92rem;
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--text-silver);
   position: relative;
@@ -260,6 +270,7 @@ img, svg {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 .nav-link:hover,
@@ -334,7 +345,13 @@ img, svg {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nav-actions .btn-gold {
+  white-space: nowrap;
+  padding-inline: 18px;
 }
 
 .lang-switcher {
@@ -382,8 +399,8 @@ img, svg {
   align-items: center;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 75% 25%, rgba(212, 175, 55, 0.12) 0%, transparent 45%),
-              radial-gradient(circle at 15% 80%, rgba(17, 36, 78, 0.55) 0%, transparent 50%),
+  background: radial-gradient(circle at 75% 25%, rgba(59, 130, 246, 0.20) 0%, transparent 42%),
+              radial-gradient(circle at 15% 80%, rgba(139, 92, 246, 0.16) 0%, transparent 48%),
               var(--bg-obsidian);
 }
 
@@ -435,6 +452,29 @@ img, svg {
   max-width: 640px;
 }
 
+.hero-animated-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 32px;
+  margin: -18px 0 32px;
+  color: var(--text-muted);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+}
+
+.hero-animated-label {
+  color: var(--text-silver);
+  font-weight: 600;
+}
+
+.hero-rotating-text {
+  display: inline-block;
+  color: var(--blue-bright);
+  font-weight: 700;
+  text-shadow: 0 0 22px rgba(96, 165, 250, 0.3);
+}
+
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -465,9 +505,104 @@ img, svg {
 /* Hero Visual Console */
 .hero-visual {
   position: relative;
+  isolation: isolate;
+  min-height: 440px;
+  display: grid;
+  place-items: center;
+}
+
+.hero-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-shape {
+  position: absolute;
+  display: block;
+}
+
+.hero-shape--orbit {
+  width: min(52vw, 660px);
+  height: min(50vh, 460px);
+  top: 160px;
+  left: 2%;
+  border: 1.5px solid rgba(212, 175, 55, 0.62);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 9px rgba(212, 175, 55, 0.34));
+}
+
+.hero-shape--orbit::before,
+.hero-shape--orbit::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(255, 220, 130, 0.48);
+  border-radius: 50%;
+}
+
+.hero-shape--orbit::after {
+  inset: 25%;
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.hero-shape--orb {
+  width: 120px;
+  height: 120px;
+  top: 175px;
+  left: 44%;
+  border-radius: 42% 58% 64% 36% / 42% 36% 64% 58%;
+  background: linear-gradient(145deg, rgba(255, 220, 130, 0.48), rgba(212, 175, 55, 0.12));
+  filter: blur(1px);
+  box-shadow: 0 0 60px rgba(212, 175, 55, 0.3), 0 0 24px rgba(255, 220, 130, 0.22);
+}
+
+.hero-shape--diamond {
+  width: 28px;
+  height: 28px;
+  top: 485px;
+  left: 48%;
+  border: 1px solid rgba(212, 175, 55, 0.7);
+  background: rgba(212, 175, 55, 0.08);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.42);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.hero-shape--spark {
+  width: 12px;
+  height: 12px;
+  top: 240px;
+  left: 7%;
+  background: var(--gold-light);
+  box-shadow: 0 0 26px rgba(212, 175, 55, 0.9), 0 0 42px rgba(255, 220, 130, 0.45);
+}
+
+.hero-shape--dot {
+  width: 9px;
+  height: 9px;
+  top: 480px;
+  left: 44%;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.9), 0 0 34px rgba(255, 220, 130, 0.45);
+}
+
+.hero-shape--satellite {
+  width: 16px;
+  height: 16px;
+  top: 340px;
+  left: 28%;
+  z-index: 2;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff2bd, var(--gold-primary));
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.95), 0 0 42px rgba(255, 220, 130, 0.7);
 }
 
 .hero-orb-card {
+  z-index: 1;
+  width: min(100%, 520px);
   background: linear-gradient(145deg, rgba(17, 31, 61, 0.9), rgba(5, 9, 20, 0.95));
   border: 1px solid var(--border-gold);
   border-radius: var(--radius-lg);
@@ -884,6 +1019,70 @@ img, svg {
   box-shadow: var(--glow-gold-sm);
 }
 
+.price {
+  color: var(--blue-bright);
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 12px 0 4px;
+}
+
+.pricing-preview {
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-preview .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.calculator-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.calculator-summary {
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  background: linear-gradient(145deg, rgba(59, 130, 246, 0.12), rgba(139, 92, 246, 0.08));
+}
+
+.calculator-total {
+  color: var(--text-white);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin: 12px 0;
+}
+
+.calculator-breakdown {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-bottom: 22px;
+}
+
+.package-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.package-table th,
+.package-table td {
+  text-align: left;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.package-table th {
+  color: var(--text-white);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
 .footer {
   background: #02040A;
   border-top: 1px solid var(--border-gold);
@@ -976,6 +1175,12 @@ img, svg {
 
 .whatsapp-float:hover {
   transform: scale(1.08);
+}
+
+/* Keep WhatsApp integration available while its entry points are temporarily hidden. */
+.whatsapp-float,
+#contactWhatsAppDirect {
+  display: none;
 }
 
 .back-to-top {

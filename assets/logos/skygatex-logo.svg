@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" role="img" aria-labelledby="title">
+  <title id="title">Sky GateX Technology</title>
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F6E299"/>
+      <stop offset="1" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="#0B152A" stroke="url(#mark)" stroke-width="2"/>
+  <path d="M17 45V19h29v7H25v5h17v7H25v7z" fill="url(#gold)"/>
+  <circle cx="49" cy="43" r="3" fill="#60A5FA"/>
+  <text x="76" y="31" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing=".5">SKY GATEX</text>
+  <text x="77" y="48" fill="#94A3B8" font-family="Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="2.1">TECHNOLOGY</text>
+</svg>

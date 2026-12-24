@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Insights & Articles | Al Firas Digital Solution (F.D.S.)</title>
-  <meta name="description" content="Read insights from Al Firas Digital Solution (F.D.S.) on web development, mobile apps, SEO, bilingual EN/AR design, and digital marketing." />
+  <title>Insights & Articles | Sky GateX Technology</title>
+  <meta name="description" content="Read insights from Sky GateX Technology on web development, mobile apps, SEO, bilingual EN/AR design, and digital marketing." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,7 +64,7 @@
         excerpt: "Page speed directly impacts search rankings and inquiry conversions. Learn how clean HTML5, CSS3, and modular ES6+ eliminate bloat.",
         content: [
           "Many corporate websites suffer from sluggish load times caused by oversized third-party page builders and unused scripts. Every additional second of delay increases visitor bounce rates, especially on mobile connections.",
-          "At Al Firas Digital Solution (F.D.S.), we prioritize clean semantic HTML5, modular CSS stylesheets, and focused ES6+ JavaScript. This keeps asset payloads lightweight, improves Core Web Vitals, and gives businesses full ownership of maintainable code."
+          "At Sky GateX Technology, we prioritize clean semantic HTML5, modular CSS stylesheets, and focused ES6+ JavaScript. This keeps asset payloads lightweight, improves Core Web Vitals, and gives businesses full ownership of maintainable code."
         ]
       },
       {
@@ -73,7 +73,7 @@
         category: "UI/UX & Branding",
         date: "November 2026",
         icon: "fa-language",
-        excerpt: "True bilingual execution goes beyond translating text—it requires directional RTL layout architecture and balanced Arabic typography.",
+        excerpt: "True bilingual execution goes beyond translating textÃ¢â‚¬â€it requires directional RTL layout architecture and balanced Arabic typography.",
         content: [
           "Organizations serving Arabic and English audiences need more than a direct translation. Simply inserting translated text inside a left-to-right layout breaks visual alignment and weakens user trust.",
           "Effective bilingual design pairs dedicated RTL stylesheet rules, mirrored navigation drawers, culturally resonant typography such as Cairo alongside modern Latin fonts, and persistent language preferences across every page."
@@ -87,7 +87,7 @@
         icon: "fa-bullseye",
         excerpt: "Traffic alone does not grow revenue. Discover how clear service routing, WhatsApp quick actions, and structured forms multiply conversions.",
         content: [
-          "High-performing corporate websites guide visitors from curiosity to action with minimal friction. When a prospective client explores a specific capability—such as e-commerce development or SEO—their inquiry path should carry that context forward automatically.",
+          "High-performing corporate websites guide visitors from curiosity to action with minimal friction. When a prospective client explores a specific capabilityÃ¢â‚¬â€such as e-commerce development or SEOÃ¢â‚¬â€their inquiry path should carry that context forward automatically.",
           "Combining pre-selected service inquiry forms, instant WhatsApp communication channels, and clear regional service coverage gives decision-makers immediate confidence to start a conversation."
         ]
       },
@@ -159,7 +159,7 @@
               <i class="fa-solid ${art.icon} gold-text" style="font-size:2.6rem;"></i>
             </div>
             <div class="portfolio-body">
-              <div class="portfolio-category">${art.category} • ${art.date}</div>
+              <div class="portfolio-category">${art.category} Ã¢â‚¬Â¢ ${art.date}</div>
               <h3 class="card-title">${art.title}</h3>
               <p class="card-text">${art.excerpt}</p>
               <button type="button" class="btn btn-outline-gold btn-sm read-article-btn" data-id="${art.id}" style="margin-top:auto;">
@@ -176,11 +176,11 @@
           const art = ARTICLES.find((a) => a.id === btn.getAttribute("data-id"));
           if (!art) return;
           modalBody.innerHTML = `
-            <div class="portfolio-category">${art.category} • ${art.date}</div>
+            <div class="portfolio-category">${art.category} Ã¢â‚¬Â¢ ${art.date}</div>
             <h2 style="font-size:1.7rem;margin:8px 0 18px;">${art.title}</h2>
             ${art.content.map((p) => `<p style="margin-bottom:16px;color:var(--text-silver);">${p}</p>`).join("")}
             <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--border-subtle);">
-              <a href="./contact.html" class="btn btn-gold btn-sm">Discuss This Topic With F.D.S.</a>
+              <a href="./contact.html" class="btn btn-gold btn-sm">Discuss This Topic With Sky GateX Technology</a>
             </div>
           `;
           modal.classList.add("open");

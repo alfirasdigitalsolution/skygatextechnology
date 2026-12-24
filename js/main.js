@@ -1,5 +1,5 @@
 /**
- * Al Firas Digital Solution (F.D.S.)
+ * Sky GateX Technology
  * Main Application Entry Point
  */
 

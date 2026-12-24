@@ -1,5 +1,5 @@
 /**
- * Al Firas Digital Solution (F.D.S.)
+ * Sky GateX Technology
  * Navigation, Layout Shell & Interactive Chrome Module
  */
 
@@ -15,6 +15,7 @@ function getActivePageKey() {
   if (path.endsWith("/") || path.endsWith("/index.html")) return "home";
   if (path.includes("about.html")) return "about";
   if (path.includes("services.html")) return "services";
+  if (path.includes("pricing.html")) return "pricing";
   if (path.includes("portfolio.html")) return "portfolio";
   if (path.includes("process.html")) return "process";
   if (path.includes("industries.html")) return "industries";
@@ -56,6 +57,7 @@ export function renderHeaderAndFooter() {
             </div>
           </li>
           <li><a href="${prefix}pages/portfolio.html" class="nav-link ${active === "portfolio" ? "active" : ""}" data-i18n="nav_portfolio">Portfolio</a></li>
+          <li><a href="${prefix}pages/pricing.html" class="nav-link ${active === "pricing" ? "active" : ""}" data-i18n="nav_pricing">Pricing</a></li>
           <li><a href="${prefix}pages/process.html" class="nav-link ${active === "process" ? "active" : ""}" data-i18n="nav_process">Our Process</a></li>
           <li><a href="${prefix}pages/industries.html" class="nav-link ${active === "industries" ? "active" : ""}" data-i18n="nav_industries">Industries</a></li>
           <li><a href="${prefix}pages/blog.html" class="nav-link ${active === "blog" ? "active" : ""}" data-i18n="nav_blog">Insights</a></li>
@@ -98,6 +100,7 @@ export function renderHeaderAndFooter() {
             <ul class="footer-links">
               <li><a href="${prefix}pages/about.html" data-i18n="nav_about">About Us</a></li>
               <li><a href="${prefix}pages/process.html" data-i18n="nav_process">Our Process</a></li>
+              <li><a href="${prefix}pages/pricing.html" data-i18n="nav_pricing">Pricing</a></li>
               <li><a href="${prefix}pages/industries.html" data-i18n="sec_industries_title">Industries We Serve</a></li>
               <li><a href="${prefix}pages/portfolio.html" data-i18n="shell_portfolio">Portfolio & Demos</a></li>
               <li><a href="${prefix}pages/blog.html" data-i18n="shell_insights">Insights & Articles</a></li>

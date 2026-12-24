@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AL FIRAS DIGITAL SOLUTION (F.D.S.) — SUBTLE CORPORATE ANIMATIONS
+   SKY GATEX TECHNOLOGY â€” SUBTLE CORPORATE ANIMATIONS
    ========================================================================== */
 
 @keyframes subtleFloat {
@@ -13,8 +13,66 @@
   100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
 }
 
+@keyframes heroShapeFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -18px, 0) rotate(5deg); }
+}
+
+@keyframes heroOrbit {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(338deg); }
+}
+
+@keyframes heroSatelliteOrbit {
+  from { transform: rotate(0deg) translateX(min(22vw, 90px)); }
+  to { transform: rotate(360deg) translateX(min(22vw, 90px)); }
+}
+
+@keyframes heroMorph {
+  0%, 100% { border-radius: 42% 58% 64% 36% / 42% 36% 64% 58%; }
+  50% { border-radius: 58% 42% 38% 62% / 52% 62% 38% 48%; }
+}
+
+@keyframes heroSparkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.82) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.12) rotate(45deg); }
+}
+
 .animate-float {
   animation: subtleFloat 6s ease-in-out infinite;
+}
+
+.hero-shape--orbit {
+  animation: heroOrbit 28s linear infinite;
+}
+
+.hero-shape--satellite {
+  animation: heroSatelliteOrbit 10s linear infinite;
+}
+
+.hero-shape--orb {
+  animation: heroShapeFloat 8s ease-in-out infinite, heroMorph 12s ease-in-out infinite;
+}
+
+.hero-shape--diamond {
+  animation: heroShapeFloat 7s ease-in-out infinite reverse;
+}
+
+.hero-shape--spark {
+  animation: heroSparkle 3.2s ease-in-out infinite;
+}
+
+.hero-shape--dot {
+  animation: heroShapeFloat 5.5s ease-in-out infinite;
+}
+
+.hero-rotating-text {
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.hero-rotating-text.is-changing {
+  opacity: 0;
+  transform: translateY(8px);
 }
 
 .animate-pulse-ring {
@@ -36,8 +94,18 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
-  .animate-pulse-ring {
+  .animate-pulse-ring,
+  .hero-shape--orbit,
+  .hero-shape--orb,
+  .hero-shape--diamond,
+  .hero-shape--spark,
+  .hero-shape--satellite,
+  .hero-shape--dot {
     animation: none;
+  }
+
+  .hero-rotating-text {
+    transition: none;
   }
   .reveal {
     opacity: 1;

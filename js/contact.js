@@ -1,12 +1,13 @@
 /**
- * Al Firas Digital Solution (F.D.S.)
+ * Sky GateX Technology
  * Lead Capture, Validation, Auto-Service Selection & Real Email Delivery
  */
 
 import { SITE_CONFIG } from "./config.js";
+import { getCurrentLang } from "./translations.js";
 
 export function initContactForm() {
-  const form = document.getElementById("fdsContactForm");
+  const form = document.getElementById("sgtContactForm");
   if (!form) return;
 
   const serviceSelect = document.getElementById("serviceRequired");
@@ -22,8 +23,17 @@ export function initContactForm() {
   if (phoneDisplay) phoneDisplay.textContent = SITE_CONFIG.contact.phoneDisplay;
 
   if (whatsappDirectBtn) {
-    const waText = encodeURIComponent(SITE_CONFIG.contact.whatsappDefaultMessageEn);
-    whatsappDirectBtn.href = `https://wa.me/${SITE_CONFIG.contact.whatsappNumber}?text=${waText}`;
+    function updateWhatsAppLink(lang) {
+      const message = lang === "ar"
+        ? SITE_CONFIG.contact.whatsappDefaultMessageAr
+        : SITE_CONFIG.contact.whatsappDefaultMessageEn;
+      whatsappDirectBtn.href = `https://wa.me/${SITE_CONFIG.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    updateWhatsAppLink(getCurrentLang());
+    document.addEventListener("languageChanged", (event) => {
+      updateWhatsAppLink(event.detail.lang);
+    });
   }
 
   // Render map iframe only when verified office map URL is configured
@@ -51,6 +61,12 @@ export function initContactForm() {
       ) {
         serviceSelect.value = option.value;
         break;
+      }
+      const estimate = params.get("estimate");
+      const descriptionField = document.getElementById("description");
+      if (estimate && descriptionField) {
+        const estimateLabel = getCurrentLang() === "ar" ? "Ã˜ÂªÃ™ÂÃ˜Â§Ã˜ÂµÃ™Å Ã™â€ž Ã˜ÂªÃ™â€šÃ˜Â¯Ã™Å Ã˜Â± Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â´Ã˜Â±Ã™Ë†Ã˜Â¹:" : "Project estimate details:";
+        descriptionField.value = `${descriptionField.value ? `${descriptionField.value}\n` : ""}${estimateLabel} ${estimate}`;
       }
     }
   }
@@ -179,15 +195,15 @@ export function initContactForm() {
       }
 
       statusBox.className = "form-status success";
-      statusBox.innerHTML = `
-        <strong>Inquiry Delivered Successfully.</strong> Thank you, ${payload.fullName}. Our team at ${SITE_CONFIG.company.name} (${SITE_CONFIG.company.initials}) has received your inquiry regarding <em>${payload.serviceRequired}</em> and will respond promptly.
-      `;
+      statusBox.textContent = getCurrentLang() === "ar"
+        ? `Ã˜ÂªÃ™â€¦ Ã˜Â§Ã˜Â³Ã˜ÂªÃ™â€žÃ˜Â§Ã™â€¦ Ã˜Â§Ã˜Â³Ã˜ÂªÃ™ÂÃ˜Â³Ã˜Â§Ã˜Â±Ã™Æ’ Ã˜Â¨Ã™â€ Ã˜Â¬Ã˜Â§Ã˜Â­. Ã˜Â´Ã™Æ’Ã˜Â±Ã˜Â§Ã™â€¹ ${payload.fullName}Ã˜Å’ Ã˜Â§Ã˜Â³Ã˜ÂªÃ™â€žÃ™â€¦ Ã™ÂÃ˜Â±Ã™Å Ã™â€š ${SITE_CONFIG.company.name} Ã˜Â§Ã˜Â³Ã˜ÂªÃ™ÂÃ˜Â³Ã˜Â§Ã˜Â±Ã™Æ’ Ã˜Â¹Ã™â€  ${payload.serviceRequired} Ã™Ë†Ã˜Â³Ã™â€ Ã˜Â±Ã˜Â¯ Ã˜Â¹Ã™â€žÃ™Å Ã™Æ’ Ã™â€šÃ˜Â±Ã™Å Ã˜Â¨Ã˜Â§Ã™â€¹.`
+        : `Inquiry delivered successfully. Thank you, ${payload.fullName}. Our team at ${SITE_CONFIG.company.name} (${SITE_CONFIG.company.initials}) has received your inquiry regarding ${payload.serviceRequired} and will respond promptly.`;
       form.reset();
     } catch (err) {
       statusBox.className = "form-status error";
-      statusBox.innerHTML = `
-        <strong>Delivery Notice:</strong> ${err.message}
-      `;
+      statusBox.textContent = getCurrentLang() === "ar"
+        ? `Ã˜ÂªÃ˜Â¹Ã˜Â°Ã˜Â± Ã˜Â¥Ã˜Â±Ã˜Â³Ã˜Â§Ã™â€ž Ã˜Â§Ã™â€žÃ˜Â§Ã˜Â³Ã˜ÂªÃ™ÂÃ˜Â³Ã˜Â§Ã˜Â±: ${err.message}`
+        : `Delivery notice: ${err.message}`;
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalBtnHTML;

@@ -1,5 +1,5 @@
 /**
- * Al Firas Digital Solution (F.D.S.)
+ * Sky GateX Technology
  * Portfolio Data Architecture, Category Filtering & Modal Preview
  */
 
@@ -125,7 +125,7 @@ export const PORTFOLIO_PROJECTS = [
     icon: "fa-mug-hot",
     image: "../assets/portfolio/dallah-w-finjan.jpg",
     shortDesc:
-      "A café and lounge website showcasing its menu, atmosphere, and table reservations.",
+      "A cafÃ© and lounge website showcasing its menu, atmosphere, and table reservations.",
     fullDesc:
       "Dallah W Finjan presents its coffee, breakfast, and desserts alongside a photo gallery and an online table reservation request form.",
     technologies: [],
@@ -141,7 +141,7 @@ export const PORTFOLIO_PROJECTS = [
     shortDesc:
       "Bilingual corporate website demonstration featuring executive branding, regional service routing, and high-speed static architecture.",
     fullDesc:
-      "A demonstration architecture illustrating how Al Firas Digital Solution builds corporate websites for international enterprises. Includes structured service pages, bilingual EN/AR RTL switching, and lead-capture routing.",
+      "A demonstration architecture illustrating how Sky GateX Technology builds corporate websites for international enterprises. Includes structured service pages, bilingual EN/AR RTL switching, and lead-capture routing.",
     technologies: ["HTML5", "CSS3 Grid", "Vanilla ES6+", "RTL Architecture", "SEO Schema"],
     deliverables: ["Responsive UI", "Bilingual EN/AR Layout", "Technical SEO Foundation"],
     liveUrl: ""
@@ -323,7 +323,7 @@ export function initPortfolio() {
     if (!modal || !modalBody) return;
 
     modalBody.innerHTML = `
-      <div class="portfolio-category" style="margin-bottom:6px;">${project.category} • ${project.isDemo ? "Demonstration Concept" : project.isExample ? "Website Example" : "Project"}</div>
+      <div class="portfolio-category" style="margin-bottom:6px;">${project.category} â€¢ ${project.isDemo ? "Demonstration Concept" : project.isExample ? "Website Example" : "Project"}</div>
       <h2 style="font-size:1.75rem;margin-bottom:16px;">${project.title}</h2>
       ${project.image ? `<img class="portfolio-modal-preview" src="${project.image}" alt="${project.title} homepage preview">` : ""}
       <p style="color:var(--text-silver);margin-bottom:22px;">${project.fullDesc}</p>
