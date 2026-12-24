@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
     nameAr: "سكاي غيت إكس للتكنولوجيا",
     initials: "SGT",
     tagline: "Your Vision. Our Digital Expertise. Unlimited Possibilities.",
-    taglineAr: "Ã˜Â±Ã˜Â¤Ã™Å Ã˜ÂªÃ™Æ’. Ã˜Â®Ã˜Â¨Ã˜Â±Ã˜ÂªÃ™â€ Ã˜Â§ Ã˜Â§Ã™â€žÃ˜Â±Ã™â€šÃ™â€¦Ã™Å Ã˜Â©. Ã˜Â¥Ã™â€¦Ã™Æ’Ã˜Â§Ã™â€ Ã™Å Ã˜Â§Ã˜Âª Ã™â€žÃ˜Â§ Ã™â€¦Ã˜Â­Ã˜Â¯Ã™Ë†Ã˜Â¯Ã˜Â©.",
+    taglineAr: "رؤيتك. خبرتنا الرقمية. إمكانيات بلا حدود.",
     websiteUrl: "https://www.skygatextechnology.com", // Replace with live domain upon deployment
     logoPath: "assets/logos/skygatex-logo.svg",
     foundedYear: 2026
@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
     phoneRaw: "+00000000000",
     whatsappNumber: "00000000000", // Digits only with country code (no '+' or spaces)
     whatsappDefaultMessageEn: "Hello Sky GateX Technology, I would like to inquire about your digital services.",
-    whatsappDefaultMessageAr: "Ù…Ø±Ø­Ø¨Ù‹Ø§ØŒ Ø£Ù†Ø§ Ù…Ù‡ØªÙ… Ø¨Ø®Ø¯Ù…Ø§Øª Ø³ÙƒØ§ÙŠ ØºÙŠØª Ø¥ÙƒØ³ Ù„Ù„ØªÙƒÙ†ÙˆÙ„ÙˆØ¬ÙŠØ§."
+    whatsappDefaultMessageAr: "مرحبًا، أنا مهتم بخدمات سكاي غيت إكس للتكنولوجيا."
   },
 
   formIntegration: {

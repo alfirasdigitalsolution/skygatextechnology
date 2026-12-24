@@ -1,4 +1,4 @@
-# Sky GateX Technology ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Corporate Website
+# Sky GateX Technology — Corporate Website
 
 Official multi-page bilingual (English / Arabic RTL) corporate website built with clean **HTML5**, **CSS3**, and **Vanilla ES6+ JavaScript**.
 

@@ -73,7 +73,7 @@
         category: "UI/UX & Branding",
         date: "November 2026",
         icon: "fa-language",
-        excerpt: "True bilingual execution goes beyond translating textÃ¢â‚¬â€it requires directional RTL layout architecture and balanced Arabic typography.",
+        excerpt: "True bilingual execution goes beyond translating text—it requires directional RTL layout architecture and balanced Arabic typography.",
         content: [
           "Organizations serving Arabic and English audiences need more than a direct translation. Simply inserting translated text inside a left-to-right layout breaks visual alignment and weakens user trust.",
           "Effective bilingual design pairs dedicated RTL stylesheet rules, mirrored navigation drawers, culturally resonant typography such as Cairo alongside modern Latin fonts, and persistent language preferences across every page."
@@ -87,7 +87,7 @@
         icon: "fa-bullseye",
         excerpt: "Traffic alone does not grow revenue. Discover how clear service routing, WhatsApp quick actions, and structured forms multiply conversions.",
         content: [
-          "High-performing corporate websites guide visitors from curiosity to action with minimal friction. When a prospective client explores a specific capabilityÃ¢â‚¬â€such as e-commerce development or SEOÃ¢â‚¬â€their inquiry path should carry that context forward automatically.",
+          "High-performing corporate websites guide visitors from curiosity to action with minimal friction. When a prospective client explores a specific capability—such as e-commerce development or SEO—their inquiry path should carry that context forward automatically.",
           "Combining pre-selected service inquiry forms, instant WhatsApp communication channels, and clear regional service coverage gives decision-makers immediate confidence to start a conversation."
         ]
       },
@@ -159,7 +159,7 @@
               <i class="fa-solid ${art.icon} gold-text" style="font-size:2.6rem;"></i>
             </div>
             <div class="portfolio-body">
-              <div class="portfolio-category">${art.category} Ã¢â‚¬Â¢ ${art.date}</div>
+              <div class="portfolio-category">${art.category} • ${art.date}</div>
               <h3 class="card-title">${art.title}</h3>
               <p class="card-text">${art.excerpt}</p>
               <button type="button" class="btn btn-outline-gold btn-sm read-article-btn" data-id="${art.id}" style="margin-top:auto;">
@@ -176,7 +176,7 @@
           const art = ARTICLES.find((a) => a.id === btn.getAttribute("data-id"));
           if (!art) return;
           modalBody.innerHTML = `
-            <div class="portfolio-category">${art.category} Ã¢â‚¬Â¢ ${art.date}</div>
+            <div class="portfolio-category">${art.category} • ${art.date}</div>
             <h2 style="font-size:1.7rem;margin:8px 0 18px;">${art.title}</h2>
             ${art.content.map((p) => `<p style="margin-bottom:16px;color:var(--text-silver);">${p}</p>`).join("")}
             <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--border-subtle);">
