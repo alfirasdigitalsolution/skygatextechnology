@@ -4,7 +4,7 @@
  */
 
 import { SITE_CONFIG } from "./config.js";
-import { getCurrentLang, toggleLanguage } from "./translations.js?v=20261224";
+import { getCurrentLang, toggleLanguage } from "./translations.js?v=20261224-ar2";
 
 function getRootPrefix() {
   return window.location.pathname.includes("/pages/") ? "../" : "./";
@@ -86,7 +86,7 @@ export function renderHeaderAndFooter() {
             <a href="${prefix}index.html" class="nav-logo" style="display:inline-block;margin-bottom:18px;">
               <img src="${prefix}${SITE_CONFIG.company.logoPath}" alt="${SITE_CONFIG.company.name}" width="220" height="50">
             </a>
-            <p style="color:var(--text-muted);font-size:0.93rem;">${SITE_CONFIG.company.name} (${SITE_CONFIG.company.initials}) <span data-i18n="shell_description">delivers websites, mobile applications, custom software, branding, and growth marketing for global markets.</span></p>
+            <p style="color:var(--text-muted);font-size:0.93rem;"><span data-i18n="about_company_full">${SITE_CONFIG.company.name}</span> (${SITE_CONFIG.company.initials}) <span data-i18n="shell_description">delivers websites, mobile applications, custom software, branding, and growth marketing for global markets.</span></p>
             <div class="social-links">
               <a href="${SITE_CONFIG.socials.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
               <a href="${SITE_CONFIG.socials.instagram}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>

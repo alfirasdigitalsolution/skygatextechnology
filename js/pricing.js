@@ -1,4 +1,4 @@
-import { getCurrentLang, TEXT_TRANSLATIONS } from "./translations.js?v=20261224";
+import { getCurrentLang, TEXT_TRANSLATIONS } from "./translations.js?v=20261224-ar2";
 
 export const PRICING_CONFIG = {
   websiteTypes: {

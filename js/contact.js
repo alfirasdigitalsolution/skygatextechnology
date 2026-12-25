@@ -4,7 +4,7 @@
  */
 
 import { SITE_CONFIG } from "./config.js";
-import { getCurrentLang } from "./translations.js?v=20261224";
+import { getCurrentLang, TEXT_TRANSLATIONS } from "./translations.js?v=20261224-ar2";
 
 export function initContactForm() {
   const form = document.getElementById("sgtContactForm");
@@ -13,6 +13,21 @@ export function initContactForm() {
   const serviceSelect = document.getElementById("serviceRequired");
   const statusBox = document.getElementById("formStatusBox");
   const whatsappDirectBtn = document.getElementById("contactWhatsAppDirect");
+  let statusMessages = null;
+
+  function showStatus(className, english, arabic) {
+    if (!statusBox) return;
+    statusMessages = { english, arabic, className };
+    statusBox.className = `form-status ${className}`;
+    statusBox.textContent = getCurrentLang() === "ar" ? arabic : english;
+  }
+
+  document.addEventListener("languageChanged", (event) => {
+    if (!statusMessages || !statusBox) return;
+    statusBox.textContent = event.detail.lang === "ar"
+      ? statusMessages.arabic
+      : statusMessages.english;
+  });
 
   // 1. Populate dynamic contact info from config.js
   const emailDisplay = document.getElementById("cfgEmail");
@@ -65,7 +80,7 @@ export function initContactForm() {
       const estimate = params.get("estimate");
       const descriptionField = document.getElementById("description");
       if (estimate && descriptionField) {
-        const estimateLabel = getCurrentLang() === "ar" ? "Ã˜ÂªÃ™ÂÃ˜Â§Ã˜ÂµÃ™Å Ã™â€ž Ã˜ÂªÃ™â€šÃ˜Â¯Ã™Å Ã˜Â± Ã˜Â§Ã™â€žÃ™â€¦Ã˜Â´Ã˜Â±Ã™Ë†Ã˜Â¹:" : "Project estimate details:";
+        const estimateLabel = getCurrentLang() === "ar" ? "تفاصيل تقدير المشروع:" : "Project estimate details:";
         descriptionField.value = `${descriptionField.value ? `${descriptionField.value}\n` : ""}${estimateLabel} ${estimate}`;
       }
     }
@@ -82,6 +97,7 @@ export function initContactForm() {
     if (statusBox) {
       statusBox.className = "form-status";
       statusBox.textContent = "";
+      statusMessages = null;
     }
   }
 
@@ -194,16 +210,18 @@ export function initContactForm() {
         throw new Error("Invalid formIntegration provider configured in js/config.js.");
       }
 
-      statusBox.className = "form-status success";
-      statusBox.textContent = getCurrentLang() === "ar"
-        ? `Ã˜ÂªÃ™â€¦ Ã˜Â§Ã˜Â³Ã˜ÂªÃ™â€žÃ˜Â§Ã™â€¦ Ã˜Â§Ã˜Â³Ã˜ÂªÃ™ÂÃ˜Â³Ã˜Â§Ã˜Â±Ã™Æ’ Ã˜Â¨Ã™â€ Ã˜Â¬Ã˜Â§Ã˜Â­. Ã˜Â´Ã™Æ’Ã˜Â±Ã˜Â§Ã™â€¹ ${payload.fullName}Ã˜Å’ Ã˜Â§Ã˜Â³Ã˜ÂªÃ™â€žÃ™â€¦ Ã™ÂÃ˜Â±Ã™Å Ã™â€š ${SITE_CONFIG.company.name} Ã˜Â§Ã˜Â³Ã˜ÂªÃ™ÂÃ˜Â³Ã˜Â§Ã˜Â±Ã™Æ’ Ã˜Â¹Ã™â€  ${payload.serviceRequired} Ã™Ë†Ã˜Â³Ã™â€ Ã˜Â±Ã˜Â¯ Ã˜Â¹Ã™â€žÃ™Å Ã™Æ’ Ã™â€šÃ˜Â±Ã™Å Ã˜Â¨Ã˜Â§Ã™â€¹.`
-        : `Inquiry delivered successfully. Thank you, ${payload.fullName}. Our team at ${SITE_CONFIG.company.name} (${SITE_CONFIG.company.initials}) has received your inquiry regarding ${payload.serviceRequired} and will respond promptly.`;
+      showStatus(
+        "success",
+        `Inquiry delivered successfully. Thank you, ${payload.fullName}. Our team at ${SITE_CONFIG.company.name} (${SITE_CONFIG.company.initials}) has received your inquiry regarding ${payload.serviceRequired} and will respond promptly.`,
+        `تم إرسال استفسارك بنجاح. شكرًا لك ${payload.fullName}. استلم فريق ${SITE_CONFIG.company.name} (${SITE_CONFIG.company.initials}) استفسارك بشأن ${TEXT_TRANSLATIONS[payload.serviceRequired] || payload.serviceRequired} وسنرد عليك قريبًا.`
+      );
       form.reset();
     } catch (err) {
-      statusBox.className = "form-status error";
-      statusBox.textContent = getCurrentLang() === "ar"
-        ? `Ã˜ÂªÃ˜Â¹Ã˜Â°Ã˜Â± Ã˜Â¥Ã˜Â±Ã˜Â³Ã˜Â§Ã™â€ž Ã˜Â§Ã™â€žÃ˜Â§Ã˜Â³Ã˜ÂªÃ™ÂÃ˜Â³Ã˜Â§Ã˜Â±: ${err.message}`
-        : `Delivery notice: ${err.message}`;
+      showStatus(
+        "error",
+        `Delivery notice: ${err.message}`,
+        `تعذر إرسال الاستفسار: ${TEXT_TRANSLATIONS[err.message] || err.message}`
+      );
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalBtnHTML;

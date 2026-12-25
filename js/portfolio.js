@@ -125,7 +125,7 @@ export const PORTFOLIO_PROJECTS = [
     icon: "fa-mug-hot",
     image: "../assets/portfolio/dallah-w-finjan.jpg",
     shortDesc:
-      "A cafÃ© and lounge website showcasing its menu, atmosphere, and table reservations.",
+      "A café and lounge website showcasing its menu, atmosphere, and table reservations.",
     fullDesc:
       "Dallah W Finjan presents its coffee, breakfast, and desserts alongside a photo gallery and an online table reservation request form.",
     technologies: [],
@@ -323,7 +323,7 @@ export function initPortfolio() {
     if (!modal || !modalBody) return;
 
     modalBody.innerHTML = `
-      <div class="portfolio-category" style="margin-bottom:6px;">${project.category} â€¢ ${project.isDemo ? "Demonstration Concept" : project.isExample ? "Website Example" : "Project"}</div>
+      <div class="portfolio-category" style="margin-bottom:6px;">${project.category} · ${project.isDemo ? "Demonstration Concept" : project.isExample ? "Website Example" : "Project"}</div>
       <h2 style="font-size:1.75rem;margin-bottom:16px;">${project.title}</h2>
       ${project.image ? `<img class="portfolio-modal-preview" src="${project.image}" alt="${project.title} homepage preview">` : ""}
       <p style="color:var(--text-silver);margin-bottom:22px;">${project.fullDesc}</p>
