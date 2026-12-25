@@ -3,7 +3,7 @@
  * Main Application Entry Point
  */
 
-import { renderHeaderAndFooter } from "./navigation.js?v=20261224-ar2";
+import { renderHeaderAndFooter } from "./navigation.js?v=20261225-logo";
 import { getCurrentLang, applyLanguage } from "./translations.js?v=20261224-ar2";
 import { initAnimations } from "./animations.js";
 

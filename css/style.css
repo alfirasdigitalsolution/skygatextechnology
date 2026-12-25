@@ -244,8 +244,9 @@ img, svg {
 }
 
 .nav-logo img {
-  height: 46px;
-  width: auto;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
 }
 
 .nav-menu {

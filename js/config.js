@@ -12,7 +12,7 @@ export const SITE_CONFIG = {
     tagline: "Your Vision. Our Digital Expertise. Unlimited Possibilities.",
     taglineAr: "رؤيتك. خبرتنا الرقمية. إمكانيات بلا حدود.",
     websiteUrl: "https://www.skygatextechnology.com", // Replace with live domain upon deployment
-    logoPath: "assets/logos/skygatex-logo.svg",
+    logoPath: "assets/images/skygatex-connected-world.png",
     foundedYear: 2026
   },
 

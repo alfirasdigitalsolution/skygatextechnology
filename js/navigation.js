@@ -3,7 +3,7 @@
  * Navigation, Layout Shell & Interactive Chrome Module
  */
 
-import { SITE_CONFIG } from "./config.js";
+import { SITE_CONFIG } from "./config.js?v=20261225-logo";
 import { getCurrentLang, toggleLanguage } from "./translations.js?v=20261224-ar2";
 
 function getRootPrefix() {
@@ -37,7 +37,7 @@ export function renderHeaderAndFooter() {
     <nav class="navbar" id="mainNavbar" aria-label="Main Navigation">
       <div class="container nav-container">
         <a href="${prefix}index.html" class="nav-logo" aria-label="${SITE_CONFIG.company.name}">
-          <img src="${prefix}${SITE_CONFIG.company.logoPath}" alt="${SITE_CONFIG.company.name} Logo" width="220" height="50">
+          <img src="${prefix}${SITE_CONFIG.company.logoPath}" alt="${SITE_CONFIG.company.name} Logo" width="68" height="68">
         </a>
 
         <ul class="nav-menu" id="navMenu">
@@ -84,7 +84,7 @@ export function renderHeaderAndFooter() {
         <div class="footer-grid">
           <div>
             <a href="${prefix}index.html" class="nav-logo" style="display:inline-block;margin-bottom:18px;">
-              <img src="${prefix}${SITE_CONFIG.company.logoPath}" alt="${SITE_CONFIG.company.name}" width="220" height="50">
+              <img src="${prefix}${SITE_CONFIG.company.logoPath}" alt="${SITE_CONFIG.company.name}" width="68" height="68">
             </a>
             <p style="color:var(--text-muted);font-size:0.93rem;"><span data-i18n="about_company_full">${SITE_CONFIG.company.name}</span> (${SITE_CONFIG.company.initials}) <span data-i18n="shell_description">delivers websites, mobile applications, custom software, branding, and growth marketing for global markets.</span></p>
             <div class="social-links">
